@@ -1,959 +1,578 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="premium" data-language="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Happy Birthday!</title>
-    <style>
-      /* Base styles and resets */
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-        font-family: "Arial Rounded MT Bold", "Helvetica Rounded", Arial,
-          sans-serif;
-      }
-
-      :root {
-        --primary: #ff6b6b;
-        --secondary: #4ecdc4;
-        --accent: #ffbe0b;
-        --light: #fff9f2;
-        --dark: #2d334a;
-        --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-        --transition: all 0.3s ease;
-      }
-
-      body {
-        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-        min-height: 100vh;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        overflow-x: hidden;
-        padding: 20px;
-        color: var(--dark);
-      }
-
-      /* Language Modal */
-      .modal-overlay {
-        position: fixed;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        background: rgba(0, 0, 0, 0.7);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        z-index: 1000;
-        backdrop-filter: blur(5px);
-      }
-
-      .modal-content {
-        background: white;
-        padding: 2rem;
-        border-radius: 20px;
-        text-align: center;
-        max-width: 90%;
-        width: 400px;
-        box-shadow: var(--shadow);
-        animation: popIn 0.5s ease-out;
-      }
-
-      @keyframes popIn {
-        0% {
-          transform: scale(0.8);
-          opacity: 0;
-        }
-
-        100% {
-          transform: scale(1);
-          opacity: 1;
-        }
-      }
-
-      .modal-title {
-        color: var(--primary);
-        margin-bottom: 1.5rem;
-        font-size: 1.8rem;
-      }
-
-      .language-options {
-        display: flex;
-        justify-content: center;
-        gap: 1rem;
-        margin-bottom: 2rem;
-      }
-
-      .language-btn {
-        padding: 0.8rem 1.5rem;
-        border: 2px solid var(--secondary);
-        background: white;
-        border-radius: 50px;
-        cursor: pointer;
-        transition: var(--transition);
-        font-weight: bold;
-        color: var(--dark);
-      }
-
-      .language-btn:hover {
-        background: var(--secondary);
-        color: white;
-        transform: translateY(-3px);
-      }
-
-      /* Main Content */
-      .container {
-        max-width: 800px;
-        width: 100%;
-        text-align: center;
-        opacity: 0;
-        transform: translateY(20px);
-        transition: opacity 1s ease, transform 1s ease;
-      }
-
-      .container.visible {
-        opacity: 1;
-        transform: translateY(0);
-      }
-
-      .hero-section {
-        background: white;
-        padding: 2rem;
-        border-radius: 20px;
-        box-shadow: var(--shadow);
-        margin-bottom: 2rem;
-        position: relative;
-        overflow: hidden;
-      }
-
-      .hero-image {
-        width: 100%;
-        max-width: 400px;
-        height: auto;
-        border-radius: 10px;
-        margin: 1rem auto;
-        display: block;
-        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
-        animation: float 3s ease-in-out infinite;
-      }
-
-      @keyframes float {
-        0%,
-        100% {
-          transform: translateY(0);
-        }
-
-        50% {
-          transform: translateY(-10px);
-        }
-      }
-
-      .balloon-decoration {
-        position: absolute;
-        width: 30px;
-        height: 40px;
-        border-radius: 50%;
-        opacity: 0.8;
-      }
-
-      .balloon-1 {
-        top: -15px;
-        left: 10%;
-        background: #ff6b6b;
-        height: 50px;
-        width: 35px;
-      }
-
-      .balloon-2 {
-        top: -20px;
-        right: 15%;
-        background: #4ecdc4;
-        height: 45px;
-        width: 32px;
-      }
-
-      .balloon-3 {
-        bottom: -15px;
-        left: 20%;
-        background: #ffbe0b;
-        height: 48px;
-        width: 34px;
-      }
-
-      .balloon-4 {
-        bottom: -20px;
-        right: 10%;
-        background: #ff6b6b;
-        height: 52px;
-        width: 36px;
-      }
-
-      .balloon-5 {
-        top: 30%;
-        left: 5%;
-        background: #ffbe0b;
-        height: 40px;
-        width: 30px;
-      }
-
-      .balloon-6 {
-        top: 40%;
-        right: 5%;
-        background: #4ecdc4;
-        height: 42px;
-        width: 31px;
-      }
-
-      .balloon-string {
-        position: absolute;
-        background: #dee2e6;
-        width: 2px;
-        height: 50px;
-      }
-
-      .balloon-1 .balloon-string {
-        bottom: -50px;
-        left: 50%;
-        transform: translateX(-50%);
-      }
-
-      .balloon-2 .balloon-string {
-        bottom: -50px;
-        left: 50%;
-        transform: translateX(-50%);
-      }
-
-      .balloon-3 .balloon-string {
-        top: -50px;
-        left: 50%;
-        transform: translateX(-50%);
-      }
-
-      .balloon-4 .balloon-string {
-        top: -50px;
-        left: 50%;
-        transform: translateX(-50%);
-      }
-
-      .balloon-5 .balloon-string {
-        bottom: -50px;
-        left: 50%;
-        transform: translateX(-50%);
-        height: 70px;
-      }
-
-      .balloon-6 .balloon-string {
-        bottom: -50px;
-        left: 50%;
-        transform: translateX(-50%);
-        height: 70px;
-      }
-
-      h1 {
-        color: var(--primary);
-        font-size: 2.5rem;
-        margin-bottom: 1rem;
-        animation: colorChange 5s infinite alternate;
-      }
-
-      @keyframes colorChange {
-        0% {
-          color: var(--primary);
-        }
-
-        50% {
-          color: var(--secondary);
-        }
-
-        100% {
-          color: var(--accent);
-        }
-      }
-
-      .message {
-        font-size: 1.2rem;
-        margin-bottom: 1.5rem;
-        line-height: 1.6;
-      }
-
-      .btn {
-        padding: 1rem 2rem;
-        background: var(--primary);
-        color: white;
-        border: none;
-        border-radius: 50px;
-        cursor: pointer;
-        font-size: 1.1rem;
-        font-weight: bold;
-        transition: var(--transition);
-        box-shadow: var(--shadow);
-        margin: 0.5rem;
-      }
-
-      .btn:hover {
-        background: var(--secondary);
-        transform: translateY(-3px);
-        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
-      }
-
-      .language-switcher {
-        position: fixed;
-        top: 20px;
-        right: 20px;
-        z-index: 100;
-      }
-
-      .language-btn-small {
-        padding: 0.5rem 1rem;
-        background: white;
-        border: 2px solid var(--secondary);
-        border-radius: 50px;
-        cursor: pointer;
-        font-weight: bold;
-        transition: var(--transition);
-        box-shadow: var(--shadow);
-      }
-
-      .language-btn-small:hover {
-        background: var(--secondary);
-        color: white;
-      }
-
-      /* Like Meter */
-      .like-meter-container {
-        background: white;
-        padding: 2rem;
-        border-radius: 20px;
-        box-shadow: var(--shadow);
-        margin: 2rem 0;
-        display: none;
-      }
-
-      .like-meter {
-        height: 30px;
-        background: #f0f0f0;
-        border-radius: 15px;
-        overflow: hidden;
-        margin: 1rem 0;
-        position: relative;
-      }
-
-      .like-fill {
-        height: 100%;
-        width: 0%;
-        background: linear-gradient(to right, #ff6b6b, #ffbe0b, #4ecdc4);
-        border-radius: 15px;
-        transition: width 0.5s ease;
-      }
-
-      .like-percentage {
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        font-weight: bold;
-        color: var(--dark);
-      }
-
-      .like-buttons {
-        display: flex;
-        justify-content: center;
-        gap: 1rem;
-        margin-top: 1rem;
-      }
-
-      .like-btn {
-        padding: 0.5rem 1rem;
-        border: none;
-        border-radius: 50px;
-        cursor: pointer;
-        font-weight: bold;
-        transition: var(--transition);
-      }
-
-      .like-btn.add {
-        background: var(--secondary);
-        color: white;
-      }
-
-      .like-btn.subtract {
-        background: #f0f0f0;
-        color: var(--dark);
-      }
-
-      .like-message {
-        margin-top: 1rem;
-        font-weight: bold;
-        min-height: 24px;
-        animation: fadeIn 0.5s ease;
-      }
-
-      @keyframes fadeIn {
-        from {
-          opacity: 0;
-        }
-
-        to {
-          opacity: 1;
-        }
-      }
-
-      /* Additional Animations */
-      .floating-hearts {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        pointer-events: none;
-        z-index: 98;
-      }
-
-      .heart {
-        position: absolute;
-        font-size: 20px;
-        opacity: 0;
-        animation: floatHeart 8s linear infinite;
-      }
-
-      @keyframes floatHeart {
-        0% {
-          top: 100%;
-          opacity: 1;
-          transform: translateX(0) rotate(0deg);
-        }
-
-        100% {
-          top: -20%;
-          opacity: 0;
-          transform: translateX(calc((var(--x-end) - var(--x-start)) * 1px))
-            rotate(360deg);
-        }
-      }
-
-      /* Confetti canvas */
-      #confetti-canvas {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        pointer-events: none;
-        z-index: 99;
-      }
-
-      /* Responsive design */
-      @media (max-width: 768px) {
-        h1 {
-          font-size: 2rem;
-        }
-
-        .message {
-          font-size: 1rem;
-        }
-
-        .btn {
-          padding: 0.8rem 1.5rem;
-          font-size: 1rem;
-        }
-
-        .hero-image {
-          max-width: 300px;
-        }
-
-        .like-buttons {
-          flex-direction: column;
-          gap: 0.5rem;
-        }
-      }
-
-      @media (max-width: 480px) {
-        .modal-content {
-          padding: 1.5rem;
-        }
-
-        .language-options {
-          flex-direction: column;
-          gap: 0.5rem;
-        }
-
-        .hero-image {
-          max-width: 250px;
-        }
-
-        h1 {
-          font-size: 1.8rem;
-        }
-      }
-    </style>
+    <title>Ultimate Birthday Experience | Premium Celebration</title>
+    <meta
+      name="description"
+      content="Experience the most premium birthday celebration with interactive features, animations, and beautiful design."
+    />
+
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- Font Awesome Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Dancing+Script:wght@600;700&family=Playfair+Display:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Favicon -->
+    <link rel="apple-touch-icon" sizes="180x180" href="#" />
+    <link rel="icon" type="image/png" sizes="32x32" href="#" />
+    <link rel="icon" type="image/png" sizes="16x16" href="#" />
+
+    <!-- Open Graph Tags -->
+    <meta property="og:title" content="Premium Birthday Celebration" />
+    <meta
+      property="og:description"
+      content="Experience the ultimate birthday celebration with premium features and animations"
+    />
+    <meta property="og:image" content="#" />
+    <meta
+      property="og:url"
+      content="https://tanzeel804.github.io/project-birthday/"
+    />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
   </head>
-
   <body>
-    <!-- Language Selection Modal -->
-    <div id="language-modal" class="modal-overlay">
-      <div class="modal-content">
-        <h2 class="modal-title">Select Language / زبان منتخب کریں</h2>
+    <!-- Animated Background Elements -->
+    <div class="background-elements">
+      <div class="gradient-mesh"></div>
+      <div class="floating-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+        <div class="shape shape-4"></div>
+        <div class="shape shape-5"></div>
+      </div>
+    </div>
+
+    <!-- Language Modal -->
+    <div id="language-modal" class="modal-overlay active">
+      <div class="modal-content premium-card">
+        <div class="modal-header">
+          <div class="modal-icon">
+            <i class="fas fa-globe"></i>
+          </div>
+          <h2 class="modal-title">Select Your Language</h2>
+          <p class="modal-subtitle">
+            Choose your preferred language for the ultimate birthday experience
+          </p>
+        </div>
         <div class="language-options">
-          <button class="language-btn" data-lang="en">English</button>
-          <button class="language-btn" data-lang="ur">Roman Urdu</button>
+          <button class="language-option premium-btn" data-lang="en">
+            <div class="lang-icon">
+              <i class="fas fa-flag-usa"></i>
+            </div>
+            <div class="lang-content">
+              <span class="lang-name">English</span>
+              <span class="lang-description">International Celebration</span>
+            </div>
+            <div class="lang-check">
+              <i class="fas fa-check"></i>
+            </div>
+          </button>
+          <button class="language-option premium-btn" data-lang="ur">
+            <div class="lang-icon">
+              <i class="fas fa-flag"></i>
+            </div>
+            <div class="lang-content">
+              <span class="lang-name">Roman Urdu</span>
+              <span class="lang-description">Desi Celebration Style</span>
+            </div>
+            <div class="lang-check">
+              <i class="fas fa-check"></i>
+            </div>
+          </button>
+          <button class="language-option premium-btn" data-lang="es">
+            <div class="lang-icon">
+              <i class="fas fa-flag"></i>
+            </div>
+            <div class="lang-content">
+              <span class="lang-name">Español</span>
+              <span class="lang-description">Celebración en Español</span>
+            </div>
+            <div class="lang-check">
+              <i class="fas fa-check"></i>
+            </div>
+          </button>
+        </div>
+        <div class="modal-footer">
+          <button class="premium-btn primary" id="confirm-language">
+            <i class="fas fa-rocket"></i>
+            Start Celebration
+          </button>
         </div>
       </div>
     </div>
 
-    <!-- Language Switcher -->
-    <div class="language-switcher">
-      <button id="switch-language" class="language-btn-small">
-        Switch Language
-      </button>
+    <!-- Premium Header -->
+    <header class="premium-header">
+      <div class="container">
+        <nav class="main-nav">
+          <div class="nav-brand">
+            <div class="logo">
+              <i class="fas fa-birthday-cake"></i>
+              <span class="logo-text"
+                >Birthday<span class="logo-highlight">Elite</span></span
+              >
+            </div>
+          </div>
+          <div class="nav-controls">
+            <!-- Language Switcher -->
+            <div class="control-group">
+              <button
+                class="control-btn language-switcher"
+                id="language-toggle"
+              >
+                <i class="fas fa-language"></i>
+                <span class="current-lang">EN</span>
+              </button>
+              <div class="language-dropdown" id="language-dropdown">
+                <button class="lang-option" data-lang="en">English</button>
+                <button class="lang-option" data-lang="ur">Roman Urdu</button>
+                <button class="lang-option" data-lang="es">Español</button>
+              </div>
+            </div>
+
+            <!-- Theme Toggle -->
+            <div class="control-group">
+              <button class="control-btn theme-toggle" id="theme-toggle">
+                <i class="fas fa-moon"></i>
+              </button>
+            </div>
+
+            <!-- Music Toggle -->
+            <div class="control-group">
+              <button class="control-btn music-toggle" id="music-toggle">
+                <i class="fas fa-music"></i>
+              </button>
+            </div>
+
+            <!-- Mobile Menu -->
+            <button class="mobile-menu-btn" id="mobile-menu">
+              <i class="fas fa-bars"></i>
+            </button>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobile-menu-content">
+      <div class="mobile-menu-header">
+        <h3>Menu</h3>
+        <button class="close-menu" id="close-menu">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="mobile-menu-content">
+        <a href="#" class="mobile-menu-item active">
+          <i class="fas fa-home"></i>
+          Home
+        </a>
+        <a href="#" class="mobile-menu-item">
+          <i class="fas fa-gift"></i>
+          Gifts
+        </a>
+        <a href="#" class="mobile-menu-item">
+          <i class="fas fa-camera"></i>
+          Photos
+        </a>
+        <a href="#" class="mobile-menu-item">
+          <i class="fas fa-heart"></i>
+          Messages
+        </a>
+        <a href="#" class="mobile-menu-item">
+          <i class="fas fa-cog"></i>
+          Settings
+        </a>
+      </div>
     </div>
 
     <!-- Main Content -->
-    <div id="main-content" class="container">
-      <div class="hero-section">
-        <div class="balloon-decoration balloon-1">
-          <div class="balloon-string"></div>
-        </div>
-        <div class="balloon-decoration balloon-2">
-          <div class="balloon-string"></div>
-        </div>
-        <div class="balloon-decoration balloon-3">
-          <div class="balloon-string"></div>
-        </div>
-        <div class="balloon-decoration balloon-4">
-          <div class="balloon-string"></div>
-        </div>
-        <div class="balloon-decoration balloon-5">
-          <div class="balloon-string"></div>
-        </div>
-        <div class="balloon-decoration balloon-6">
-          <div class="balloon-string"></div>
-        </div>
+    <main class="main-content">
+      <!-- Hero Section -->
+      <section class="hero-section">
+        <div class="container">
+          <div class="hero-content premium-card">
+            <!-- Balloon Decorations -->
+            <div class="balloon-decorations">
+              <div class="balloon balloon-1" data-speed="1.2"></div>
+              <div class="balloon balloon-2" data-speed="0.8"></div>
+              <div class="balloon balloon-3" data-speed="1.5"></div>
+              <div class="balloon balloon-4" data-speed="1"></div>
+              <div class="balloon balloon-5" data-speed="0.9"></div>
+              <div class="balloon balloon-6" data-speed="1.3"></div>
+            </div>
 
-        <h1 id="birthday-title">Happy Birthday!</h1>
-        <img
-          id="birthday-cake"
-          class="hero-image"
-          src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMzAwIiBmaWxsPSJub25lIj48cGF0aCBkPSJNMTUwIDI1MEMxNTAgMTUwIDI1MCAxNTAgMjUwIDI1MCIgc3Ryb2tlPSIjZmY2YjZiIiBzdHJva2Utd2lkdGg9IjgiIGZpbGw9Im5vbmUiIC8+PHJlY3QgeD0iMTAwIiB5PSIyNTAiIHdpZHRoPSIyMDAiIGhlaWdodD0iNDAiIGZpbGw9IiNmZmJlMGIiIHJ4PSI1IiByeT0iNSIgc3Ryb2tlPSIjZWE4YjMzIiBzdHJva2Utd2lkdGg9IjIiIC8+PHJlY3QgeD0iMTIwIiB5PSIyMDAiIHdpZHRoPSIxNjAiIGhlaWdodD0iNTAiIGZpbGw9IiNmZjg3ODciIHJ4PSI1IiByeT0iNSIgc3Ryb2tlPSIjZWE4YjMzIiBzdHJva2Utd2lkdGg9IjIiIC8+PGNpcmNsZSBjeD0iMTUwIiBjeT0iMTgwIiByPSIxMCIgZmlsbD0iIzRlY2RjNCIgLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxNzAiIHI9IjgiIGZpbGw9IiNmZjZiNmIiIC8+PGNpcmNsZSBjeD0iMjUwIiBjeT0iMTgwIiByPSIxMCIgZmlsbD0iI2ZmYmUwYiIgLz48bGluZSB4MT0iMTUwIiB5MT0iMTcwIiB4Mj0iMTUwIiB5Mj0iMTQwIiBzdHJva2U9IiNlYThiMzMiIHN0cm9rZS13aWR0aD0iMiIgLz48bGluZSB4MT0iMjAwIiB5MT0iMTYyIiB4Mj0iMjAwIiB5Mj0iMTMwIiBzdHJva2U9IiNlYThiMzMiIHN0cm9rZS13aWR0aD0iMiIgLz48bGluZSB4MT0iMjUwIiB5MT0iMTcwIiB4Mj0iMjUwIiB5Mj0iMTQwIiBzdHJva2U9IiNlYThiMzMiIHN0cm9rZS13aWR0aD0iMiIgLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxMzAiIHI9IjUiIGZpbGw9IiNmZjZiNmIiIC8+PGNpcmNsZSBjeD0iMjAwIiBjeT0iMTI1IiByPSI1IiBmaWxsPSIjNGVjZGM0IiAvPjxjaXJjbGUgY3g9IjI1MCIgY3k9IjEzMCIgcj0iNSIgZmlsbD0iI2ZmYmUwYiIgLz48dGV4dCB4PSIyMDAiIHk9IjI5MCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE0IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iI2U2ODczZCI+QmlydGhkYXkgQ2FrZSE8L3RleHQ+PC9zdmc+"
-          alt="Birthday Cake"
-        />
-        <p id="birthday-message" class="message">
-          Wishing you a day full of love and laughter!
-        </p>
-        <button id="surprise-btn" class="btn">Open Surprise</button>
-        <button id="like-meter-btn" class="btn">
-          How much do you like me?
-        </button>
-      </div>
+            <div class="hero-main">
+              <div class="hero-text">
+                <h1 class="hero-title" id="birthday-title">
+                  <span class="title-line-1">Happy</span>
+                  <span class="title-line-2">Birthday!</span>
+                </h1>
+                <p class="hero-subtitle" id="birthday-subtitle">
+                  Today is your special day! Let's celebrate in style!
+                </p>
+              </div>
 
-      <!-- Like Meter Section -->
-      <div id="like-meter-container" class="like-meter-container">
-        <h2 id="like-title">How much do you like me?</h2>
-        <div class="like-meter">
-          <div id="like-fill" class="like-fill"></div>
-          <div id="like-percentage" class="like-percentage">0%</div>
+              <!-- Animated Cake -->
+              <div class="cake-container">
+                <div class="premium-cake">
+                  <!-- Cake Base -->
+                  <div class="cake-base"></div>
+                  <!-- Cake Layers -->
+                  <div class="cake-layer layer-1"></div>
+                  <div class="cake-layer layer-2"></div>
+                  <div class="cake-layer layer-3"></div>
+                  <!-- Icing -->
+                  <div class="cake-icing"></div>
+                  <!-- Candles -->
+                  <div class="candles">
+                    <div class="candle candle-1">
+                      <div class="candle-body"></div>
+                      <div class="candle-flame"></div>
+                    </div>
+                    <div class="candle candle-2">
+                      <div class="candle-body"></div>
+                      <div class="candle-flame"></div>
+                    </div>
+                    <div class="candle candle-3">
+                      <div class="candle-body"></div>
+                      <div class="candle-flame"></div>
+                    </div>
+                    <div class="candle candle-4">
+                      <div class="candle-body"></div>
+                      <div class="candle-flame"></div>
+                    </div>
+                    <div class="candle candle-5">
+                      <div class="candle-body"></div>
+                      <div class="candle-flame"></div>
+                    </div>
+                  </div>
+                  <!-- Decorations -->
+                  <div class="cake-decorations">
+                    <div class="decoration berry berry-1"></div>
+                    <div class="decoration berry berry-2"></div>
+                    <div class="decoration berry berry-3"></div>
+                    <div class="decoration sprinkle sprinkle-1"></div>
+                    <div class="decoration sprinkle sprinkle-2"></div>
+                    <div class="decoration sprinkle sprinkle-3"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Birthday Message -->
+              <div class="birthday-message premium-card">
+                <div class="message-header">
+                  <i class="fas fa-quote-left"></i>
+                  <h3 id="message-title">Birthday Wishes</h3>
+                  <i class="fas fa-quote-right"></i>
+                </div>
+                <p class="message-content" id="birthday-message">
+                  Wishing you a day filled with love, laughter, and all the
+                  happiness in the world!
+                </p>
+                <div class="message-author">
+                  <i class="fas fa-heart"></i>
+                  <span>With love, Your Well-wishers</span>
+                </div>
+              </div>
+
+              <!-- Action Buttons -->
+              <div class="action-buttons">
+                <button class="premium-btn primary large" id="surprise-btn">
+                  <i class="fas fa-gift"></i>
+                  <span>Open Surprise</span>
+                </button>
+                <button class="premium-btn secondary large" id="celebrate-btn">
+                  <i class="fas fa-fireworks"></i>
+                  <span>Start Celebration</span>
+                </button>
+                <button class="premium-btn accent large" id="like-meter-btn">
+                  <i class="fas fa-heart"></i>
+                  <span>Rate This Experience</span>
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="like-buttons">
-          <button id="like-add" class="like-btn add">Add More</button>
-          <button id="like-subtract" class="like-btn subtract">
-            Select Less
-          </button>
+      </section>
+
+      <!-- Features Section -->
+      <section class="features-section">
+        <div class="container">
+          <div class="section-header">
+            <h2 class="section-title">Premium Features</h2>
+            <p class="section-subtitle">
+              Experience the ultimate birthday celebration with our exclusive
+              features
+            </p>
+          </div>
+
+          <div class="features-grid">
+            <!-- Feature 1: Like Meter -->
+            <div class="feature-card premium-card" id="like-meter-card">
+              <div class="feature-icon">
+                <i class="fas fa-heart-rate"></i>
+              </div>
+              <h3 class="feature-title" id="like-meter-title">Love Meter</h3>
+              <p class="feature-description">
+                How much do you love this celebration?
+              </p>
+
+              <div class="like-meter">
+                <div class="meter-bar">
+                  <div
+                    class="meter-fill"
+                    id="like-meter-fill"
+                    style="width: 0%"
+                  ></div>
+                  <div class="meter-labels">
+                    <span>0%</span>
+                    <span id="like-percentage">0%</span>
+                    <span>100%</span>
+                  </div>
+                </div>
+                <div class="meter-controls">
+                  <button class="meter-btn decrease" id="like-decrease">
+                    <i class="fas fa-minus"></i>
+                    Less
+                  </button>
+                  <div class="meter-levels">
+                    <span class="level" data-value="20">😐</span>
+                    <span class="level" data-value="40">🙂</span>
+                    <span class="level" data-value="60">😊</span>
+                    <span class="level" data-value="80">😍</span>
+                    <span class="level" data-value="100">🤩</span>
+                  </div>
+                  <button class="meter-btn increase" id="like-increase">
+                    <i class="fas fa-plus"></i>
+                    More
+                  </button>
+                </div>
+                <div class="meter-message" id="like-message">
+                  Adjust the meter to show your appreciation!
+                </div>
+              </div>
+            </div>
+
+            <!-- Feature 2: Countdown -->
+            <div class="feature-card premium-card">
+              <div class="feature-icon">
+                <i class="fas fa-clock"></i>
+              </div>
+              <h3 class="feature-title">Birthday Countdown</h3>
+              <p class="feature-description">Next birthday in:</p>
+
+              <div class="countdown-timer">
+                <div class="countdown-unit">
+                  <div class="unit-value" id="countdown-days">365</div>
+                  <div class="unit-label">Days</div>
+                </div>
+                <div class="countdown-separator">:</div>
+                <div class="countdown-unit">
+                  <div class="unit-value" id="countdown-hours">23</div>
+                  <div class="unit-label">Hours</div>
+                </div>
+                <div class="countdown-separator">:</div>
+                <div class="countdown-unit">
+                  <div class="unit-value" id="countdown-minutes">59</div>
+                  <div class="unit-label">Minutes</div>
+                </div>
+                <div class="countdown-separator">:</div>
+                <div class="countdown-unit">
+                  <div class="unit-value" id="countdown-seconds">59</div>
+                  <div class="unit-label">Seconds</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Feature 3: Photo Gallery -->
+            <div class="feature-card premium-card">
+              <div class="feature-icon">
+                <i class="fas fa-images"></i>
+              </div>
+              <h3 class="feature-title">Memory Gallery</h3>
+              <p class="feature-description">Cherish your special moments</p>
+
+              <div class="photo-gallery">
+                <div class="gallery-preview">
+                  <div class="photo-frame">
+                    <img src="#" alt="Memory 1" class="gallery-photo" />
+                  </div>
+                  <div class="photo-frame">
+                    <img src="#" alt="Memory 2" class="gallery-photo" />
+                  </div>
+                  <div class="photo-frame">
+                    <img src="#" alt="Memory 3" class="gallery-photo" />
+                  </div>
+                </div>
+                <button class="premium-btn outline" id="view-gallery">
+                  <i class="fas fa-expand"></i>
+                  View Gallery
+                </button>
+              </div>
+            </div>
+
+            <!-- Feature 4: Wishes -->
+            <div class="feature-card premium-card">
+              <div class="feature-icon">
+                <i class="fas fa-envelope-open-text"></i>
+              </div>
+              <h3 class="feature-title">Birthday Wishes</h3>
+              <p class="feature-description">Send your heartfelt messages</p>
+
+              <div class="wishes-container">
+                <div class="wish-input">
+                  <input
+                    type="text"
+                    id="wish-input"
+                    placeholder="Write your wish..."
+                  />
+                  <button class="wish-send" id="send-wish">
+                    <i class="fas fa-paper-plane"></i>
+                  </button>
+                </div>
+                <div class="wishes-list" id="wishes-list">
+                  <!-- Wishes will be added here -->
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
-        <div id="like-message" class="like-message"></div>
-      </div>
+      </section>
+
+      <!-- Celebration Controls -->
+      <section class="controls-section">
+        <div class="container">
+          <div class="controls-grid premium-card">
+            <!-- Theme Selector -->
+            <div class="control-group">
+              <h3 class="control-title">
+                <i class="fas fa-palette"></i>
+                Theme Colors
+              </h3>
+              <div class="theme-colors">
+                <button
+                  class="color-option"
+                  data-theme="premium"
+                  style="
+                    background: linear-gradient(
+                      135deg,
+                      #ff6b6b,
+                      #4ecdc4,
+                      #ffbe0b
+                    );
+                  "
+                ></button>
+                <button
+                  class="color-option"
+                  data-theme="elegant"
+                  style="background: linear-gradient(135deg, #667eea, #764ba2)"
+                ></button>
+                <button
+                  class="color-option"
+                  data-theme="vibrant"
+                  style="background: linear-gradient(135deg, #f093fb, #f5576c)"
+                ></button>
+                <button
+                  class="color-option"
+                  data-theme="golden"
+                  style="background: linear-gradient(135deg, #f6d365, #fda085)"
+                ></button>
+              </div>
+            </div>
+
+            <!-- Animation Controls -->
+            <div class="control-group">
+              <h3 class="control-title">
+                <i class="fas fa-magic"></i>
+                Animations
+              </h3>
+              <div class="animation-controls">
+                <button class="animation-btn" data-animation="confetti">
+                  <i class="fas fa-burst"></i>
+                  Confetti
+                </button>
+                <button class="animation-btn" data-animation="hearts">
+                  <i class="fas fa-heart"></i>
+                  Hearts
+                </button>
+                <button class="animation-btn" data-animation="stars">
+                  <i class="fas fa-star"></i>
+                  Stars
+                </button>
+                <button class="animation-btn" data-animation="fireworks">
+                  <i class="fas fa-fire"></i>
+                  Fireworks
+                </button>
+              </div>
+            </div>
+
+            <!-- Music Player -->
+            <div class="control-group">
+              <h3 class="control-title">
+                <i class="fas fa-music"></i>
+                Celebration Music
+              </h3>
+              <div class="music-player">
+                <div class="music-info">
+                  <div class="music-title">Happy Birthday</div>
+                  <div class="music-artist">Celebration Mix</div>
+                </div>
+                <div class="music-controls">
+                  <button class="music-btn" id="music-prev">
+                    <i class="fas fa-step-backward"></i>
+                  </button>
+                  <button class="music-btn play" id="music-play">
+                    <i class="fas fa-play"></i>
+                  </button>
+                  <button class="music-btn" id="music-next">
+                    <i class="fas fa-step-forward"></i>
+                  </button>
+                </div>
+                <div class="music-progress">
+                  <div class="progress-bar">
+                    <div class="progress-fill"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Floating Elements -->
+    <div class="floating-elements">
+      <!-- Floating Hearts -->
+      <div class="hearts-container" id="hearts-container"></div>
+
+      <!-- Confetti Canvas -->
+      <canvas id="confetti-canvas"></canvas>
+
+      <!-- Fireworks Canvas -->
+      <canvas id="fireworks-canvas"></canvas>
     </div>
 
-    <!-- Floating Hearts Container -->
-    <div class="floating-hearts"></div>
+    <!-- Notification System -->
+    <div class="notification-container" id="notification-container">
+      <!-- Notifications will appear here -->
+    </div>
 
-    <!-- Confetti Canvas -->
-    <canvas id="confetti-canvas"></canvas>
-
-    <script>
-      // Language content
-      const content = {
-        en: {
-          title: "Happy Birthday!",
-          message: "Wishing you a day full of love and laughter!",
-          surpriseBtn: "Open Surprise",
-          likeBtn: "How much do you like me?",
-          likeTitle: "How much do you like me?",
-          addMore: "Add More",
-          selectLess: "Select Less",
-          lowPercentage: "Please select more, I want to be loved more!",
-          mediumPercentage: "Good, but I deserve more love!",
-          highPercentage: "Aww, thanks for all the love!",
-          fullPercentage: "I'm so happy! You love me completely! 💖",
-          switchLang: "Switch to Urdu",
-        },
-        ur: {
-          title: "Janam Din Mubarak!",
-          message: "Aap ke liye pyaar aur hansi bhara din!",
-          surpriseBtn: "Surprise Kholain",
-          likeBtn: "Aap mujhay kitna pasand karte hain?",
-          likeTitle: "Aap mujhay kitna pasand karte hain?",
-          addMore: "Aur Barhao",
-          selectLess: "Kum Karain",
-          lowPercentage:
-            "Meharbani kar ke aur select karen, main aur pyaar chahta hoon!",
-          mediumPercentage: "Acha hai, lekin main zyada pyaar ka haqdar hoon!",
-          highPercentage: "Aww, itnay pyaar ka shukriya!",
-          fullPercentage:
-            "Main bahut khush hoon! Aap mujhay bilkul pyaar karte hain! 💖",
-          switchLang: "Switch to English",
-        },
-      };
-
-      // DOM Elements
-      const languageModal = document.getElementById("language-modal");
-      const mainContent = document.getElementById("main-content");
-      const birthdayTitle = document.getElementById("birthday-title");
-      const birthdayMessage = document.getElementById("birthday-message");
-      const surpriseBtn = document.getElementById("surprise-btn");
-      const likeMeterBtn = document.getElementById("like-meter-btn");
-      const likeMeterContainer = document.getElementById(
-        "like-meter-container"
-      );
-      const likeTitle = document.getElementById("like-title");
-      const likeFill = document.getElementById("like-fill");
-      const likePercentage = document.getElementById("like-percentage");
-      const likeAddBtn = document.getElementById("like-add");
-      const likeSubtractBtn = document.getElementById("like-subtract");
-      const likeMessage = document.getElementById("like-message");
-      const switchLanguageBtn = document.getElementById("switch-language");
-      const confettiCanvas = document.getElementById("confetti-canvas");
-      const floatingHearts = document.querySelector(".floating-hearts");
-
-      // Current language and like percentage
-      let currentLang = "en";
-      let likePercent = 0;
-
-      // Initialize the page
-      function init() {
-        // Check for saved language preference
-        const savedLang = localStorage.getItem("birthdayLang");
-        if (savedLang) {
-          currentLang = savedLang;
-          setLanguage(currentLang);
-          hideModal();
-        }
-
-        // Set up event listeners
-        document.querySelectorAll(".language-btn").forEach((btn) => {
-          btn.addEventListener("click", (e) => {
-            const lang = e.target.getAttribute("data-lang");
-            setLanguage(lang);
-            localStorage.setItem("birthdayLang", lang);
-            hideModal();
-          });
-        });
-
-        switchLanguageBtn.addEventListener("click", toggleLanguage);
-        surpriseBtn.addEventListener("click", startCelebration);
-        likeMeterBtn.addEventListener("click", showLikeMeter);
-        likeAddBtn.addEventListener("click", increaseLike);
-        likeSubtractBtn.addEventListener("click", decreaseLike);
-
-        // Animate balloons
-        animateBalloons();
-
-        // Create floating hearts
-        createHearts();
-      }
-
-      // Set language content
-      function setLanguage(lang) {
-        currentLang = lang;
-        birthdayTitle.textContent = content[lang].title;
-        birthdayMessage.textContent = content[lang].message;
-        surpriseBtn.textContent = content[lang].surpriseBtn;
-        likeMeterBtn.textContent = content[lang].likeBtn;
-        likeTitle.textContent = content[lang].likeTitle;
-        likeAddBtn.textContent = content[lang].addMore;
-        likeSubtractBtn.textContent = content[lang].selectLess;
-        switchLanguageBtn.textContent =
-          lang === "en" ? content["ur"].switchLang : content["en"].switchLang;
-
-        // Update like message if meter is visible
-        if (likeMeterContainer.style.display === "block") {
-          updateLikeMessage();
-        }
-      }
-
-      // Toggle between languages
-      function toggleLanguage() {
-        const newLang = currentLang === "en" ? "ur" : "en";
-        setLanguage(newLang);
-        localStorage.setItem("birthdayLang", newLang);
-      }
-
-      // Hide language modal
-      function hideModal() {
-        languageModal.style.opacity = "0";
-        setTimeout(() => {
-          languageModal.style.display = "none";
-          mainContent.classList.add("visible");
-        }, 500);
-      }
-
-      // Animate balloons
-      function animateBalloons() {
-        const balloons = document.querySelectorAll(".balloon-decoration");
-        balloons.forEach((balloon, index) => {
-          // Random float animation
-          const delay = index * 200;
-          const duration = 2000 + Math.random() * 1000;
-          balloon.style.animation = `float ${duration}ms ease-in-out ${delay}ms infinite alternate`;
-        });
-      }
-
-      // Create floating hearts
-      function createHearts() {
-        for (let i = 0; i < 15; i++) {
-          createHeart();
-        }
-      }
-
-      function createHeart() {
-        const heart = document.createElement("div");
-        heart.classList.add("heart");
-        heart.innerHTML = "❤️";
-        heart.style.setProperty("--x-start", Math.random() * 100);
-        heart.style.setProperty("--x-end", Math.random() * 200 - 50);
-        heart.style.left = `calc(${Math.random() * 100}% - 10px)`;
-        heart.style.animationDelay = `${Math.random() * 5}s`;
-        floatingHearts.appendChild(heart);
-
-        // Remove heart after animation completes and create a new one
-        setTimeout(() => {
-          heart.remove();
-          createHeart();
-        }, 8000);
-      }
-
-      // Show like meter
-      function showLikeMeter() {
-        likeMeterContainer.style.display = "block";
-        likePercent = 0;
-        updateLikeMeter();
-      }
-
-      // Increase like percentage
-      function increaseLike() {
-        if (likePercent < 100) {
-          likePercent += 10;
-          if (likePercent > 100) likePercent = 100;
-          updateLikeMeter();
-        }
-      }
-
-      // Decrease like percentage
-      function decreaseLike() {
-        if (likePercent > 0) {
-          likePercent -= 10;
-          if (likePercent < 0) likePercent = 0;
-          updateLikeMeter();
-        }
-      }
-
-      // Update like meter display
-      function updateLikeMeter() {
-        likeFill.style.width = `${likePercent}%`;
-        likePercentage.textContent = `${likePercent}%`;
-        updateLikeMessage();
-
-        // Add special effect if 100%
-        if (likePercent === 100) {
-          startHeartsCelebration();
-        }
-      }
-
-      // Update like message based on percentage
-      function updateLikeMessage() {
-        if (likePercent < 30) {
-          likeMessage.textContent = content[currentLang].lowPercentage;
-        } else if (likePercent < 70) {
-          likeMessage.textContent = content[currentLang].mediumPercentage;
-        } else if (likePercent < 100) {
-          likeMessage.textContent = content[currentLang].highPercentage;
-        } else {
-          likeMessage.textContent = content[currentLang].fullPercentage;
-        }
-      }
-
-      // Start hearts celebration
-      function startHeartsCelebration() {
-        // Create extra hearts
-        for (let i = 0; i < 20; i++) {
-          setTimeout(() => {
-            const heart = document.createElement("div");
-            heart.classList.add("heart");
-            heart.innerHTML = "❤️";
-            heart.style.setProperty("--x-start", Math.random() * 100);
-            heart.style.setProperty("--x-end", Math.random() * 200 - 50);
-            heart.style.left = `calc(${Math.random() * 100}% - 10px)`;
-            heart.style.animationDelay = "0s";
-            heart.style.animationDuration = "4s";
-            floatingHearts.appendChild(heart);
-
-            setTimeout(() => {
-              heart.remove();
-            }, 4000);
-          }, i * 200);
-        }
-
-        // Start confetti
-        startConfetti();
-        setTimeout(stopConfetti, 3000);
-      }
-
-      // Confetti celebration
-      function startCelebration() {
-        // Disable button to prevent multiple clicks
-        surpriseBtn.disabled = true;
-
-        // Start confetti animation
-        startConfetti();
-
-        // Change message after a delay
-        setTimeout(() => {
-          if (currentLang === "en") {
-            birthdayMessage.textContent =
-              "Happy Birthday to you! May all your dreams come true!";
-          } else {
-            birthdayMessage.textContent =
-              "Aap ko janam din ki bohot bohot mubarak! Aap ki har khwahish puri ho!";
-          }
-        }, 2000);
-
-        // Stop confetti after 15 seconds
-        setTimeout(() => {
-          stopConfetti();
-          surpriseBtn.disabled = false;
-        }, 15000);
-      }
-
-      // Confetti functions
-      function startConfetti() {
-        const canvas = confettiCanvas;
-        const ctx = canvas.getContext("2d");
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-
-        const confetti = [];
-        const confettiCount = 200;
-        const gravity = 0.5;
-        const terminalVelocity = 5;
-        const drag = 0.075;
-        const colors = [
-          { front: "#ff6b6b", back: "#c44d4d" }, // Red
-          { front: "#4ecdc4", back: "#3aa89f" }, // Teal
-          { front: "#ffbe0b", back: "#d69c08" }, // Yellow
-          { front: "#7952b3", back: "#5e3d8f" }, // Purple
-          { front: "#6a0572", back: "#4d0354" }, // Pink
-        ];
-
-        // Initialize confetti particles
-        for (let i = 0; i < confettiCount; i++) {
-          confetti.push({
-            color: colors[Math.floor(Math.random() * colors.length)],
-            dimensions: {
-              x: Math.random() * 10 + 5,
-              y: Math.random() * 10 + 5,
-            },
-            position: {
-              x: Math.random() * canvas.width,
-              y: -Math.random() * canvas.height,
-            },
-            rotation: Math.random() * 2 * Math.PI,
-            scale: {
-              x: 1,
-              y: 1,
-            },
-            velocity: {
-              x: Math.random() * 20 - 10,
-              y: Math.random() * 10 + 5,
-            },
-            wobble: Math.random() * 10,
-          });
-        }
-
-        // Animation function
-        let animationId;
-        function update() {
-          ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-          confetti.forEach((confetto, index) => {
-            let width = confetto.dimensions.x * confetto.scale.x;
-            let height = confetto.dimensions.y * confetto.scale.y;
-
-            // Apply forces
-            confetto.velocity.x -= confetto.velocity.x * drag;
-            confetto.velocity.y = Math.min(
-              confetto.velocity.y + gravity,
-              terminalVelocity
-            );
-            confetto.velocity.y -= confetto.velocity.y * drag;
-
-            // Update position
-            confetto.position.x += confetto.velocity.x;
-            confetto.position.y += confetto.velocity.y;
-
-            // Apply wobble
-            confetto.rotation += confetto.wobble * 0.05;
-
-            // Loop around when out of bounds
-            if (confetto.position.y >= canvas.height) {
-              confetto.position.y = -height;
-              confetto.velocity.x = Math.random() * 20 - 10;
-              confetto.velocity.y = Math.random() * 10 + 5;
-            }
-
-            if (confetto.position.x < -width) {
-              confetto.position.x = canvas.width + width;
-            } else if (confetto.position.x > canvas.width + width) {
-              confetto.position.x = -width;
-            }
-
-            // Draw confetti
-            ctx.save();
-            ctx.translate(confetto.position.x, confetto.position.y);
-            ctx.rotate(confetto.rotation);
-
-            ctx.fillStyle = confetto.color.front;
-            ctx.fillRect(-width / 2, -height / 2, width, height);
-
-            ctx.restore();
-          });
-
-          animationId = requestAnimationFrame(update);
-        }
-
-        // Start animation
-        update();
-
-        // Store animation ID for stopping
-        window.confettiAnimation = animationId;
-      }
-
-      function stopConfetti() {
-        cancelAnimationFrame(window.confettiAnimation);
-        const ctx = confettiCanvas.getContext("2d");
-        ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
-      }
-
-      // Handle window resize
-      window.addEventListener("resize", () => {
-        if (window.confettiAnimation) {
-          confettiCanvas.width = window.innerWidth;
-          confettiCanvas.height = window.innerHeight;
-        }
-      });
-
-      // Initialize the page when loaded
-      window.addEventListener("DOMContentLoaded", init);
-    </script>
+    <!-- JavaScript Files -->
+    <script src="script.js"></script>
   </body>
 </html>
